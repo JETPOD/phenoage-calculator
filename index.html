@@ -1110,8 +1110,10 @@ function setLang(lang) {
 
 // Auto-detect browser language on first load
 (function() {
-  const browserLang = (navigator.language || 'fr').slice(0, 2);
-  if (browserLang === 'en') setLang('en');
+  // FR par défaut (cible principale NutricellScience). Bascule EN uniquement si l'URL ou ?lang=en l'exige.
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('lang') === 'en') setLang('en');
+  else setLang('fr');
 })();
 </script>
 
