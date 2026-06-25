@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur d'Âge Biologique PhenoAge — Levine 2018 | NutricellScience</title>
+<meta name="description" content="Estimez votre âge biologique gratuitement à partir d'un bilan sanguin standard. Formule PhenoAge de Levine (9 biomarqueurs). Alternative aux tests épigénétiques à 300 €.">
+<meta name="author" content="Dr Jean-Etienne Podik, NutricellScience">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nutricellscience.blog/calculateur-age-biologique-phenoage/">
+<link rel="alternate" hreflang="fr" href="https://nutricellscience.blog/calculateur-age-biologique-phenoage/">
+<link rel="alternate" hreflang="en" href="https://nutricellscience.blog/en/biological-age-calculator-phenoage/">
+<link rel="alternate" hreflang="x-default" href="https://nutricellscience.blog/calculateur-age-biologique-phenoage/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Calculateur d'Âge Biologique PhenoAge — Gratuit & Evidence-based">
+<meta property="og:description" content="Estimez votre âge biologique à partir d'un bilan sanguin standard. Formule scientifique validée (Levine 2018, PLOS Medicine, NHANES).">
+<meta property="og:url" content="https://nutricellscience.blog/calculateur-age-biologique-phenoage/">
+<meta property="og:image" content="https://nutricellscience.blog/og-phenoage.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalWebPage",
+      "@id": "https://nutricellscience.blog/calculateur-age-biologique-phenoage/#webpage",
+      "name": "Calculateur d'Âge Biologique PhenoAge",
+      "url": "https://nutricellscience.blog/calculateur-age-biologique-phenoage/",
+      "description": "Calculateur gratuit d'âge biologique basé sur 9 biomarqueurs sanguins courants. Formule PhenoAge de Levine (2018), validée sur la cohorte NHANES.",
+      "inLanguage": "fr-FR",
+      "datePublished": "2026-06-25",
+      "dateModified": "2026-06-25",
+      "audience": {
+        "@type": "MedicalAudience",
+        "audienceType": ["Patient", "Clinician"]
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Dr Jean-Etienne Podik",
+        "jobTitle": "Médecin de santé publique",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "NutricellScience"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NutricellScience.blog",
+        "url": "https://nutricellscience.blog"
+      },
+      "about": {
+        "@type": "MedicalCondition",
+        "name": "Vieillissement biologique"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Calculateur PhenoAge",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "creator": {
+        "@type": "Person",
+        "name": "Dr Jean-Etienne Podik"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qu'est-ce que l'âge biologique PhenoAge ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PhenoAge est un estimateur d'âge biologique développé par Morgan Levine et al. (2018), publié dans PLOS Medicine. Il combine l'âge chronologique avec 9 biomarqueurs sanguins routiniers pour estimer le risque de mortalité à 10 ans et le projeter en équivalent-âge. Il a été validé sur la cohorte NHANES III (n=9 926) et plusieurs cohortes indépendantes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quels sont les 9 biomarqueurs utilisés ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Albumine, créatinine, glucose, CRP (log-transformée), pourcentage de lymphocytes, volume globulaire moyen (VGM/MCV), indice de distribution des globules rouges (IDR/RDW), phosphatase alcaline, et numération leucocytaire — plus l'âge chronologique."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PhenoAge remplace-t-il les tests épigénétiques (DNAmAge, GrimAge) ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. PhenoAge est un proxy clinique pratique, moins coûteux que les horloges épigénétiques (qui mesurent la méthylation de l'ADN). Il a montré une corrélation modérée avec DNAm PhenoAge (r ≈ 0,5) et reste un excellent prédicteur de mortalité toutes causes, mais ne remplace pas la résolution biologique d'une horloge épigénétique de 2e génération (GrimAge, DunedinPACE)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que signifie une accélération phénotypique positive (PhenoAgeAccel > 0) ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PhenoAgeAccel est le résidu de la régression PhenoAge ~ âge chronologique. Un PhenoAgeAccel positif signifie que votre âge biologique dépasse votre âge chronologique (vieillissement accéléré). Une augmentation de 1 SD est associée à +14 % de mortalité toutes causes dans la cohorte NHANES (Levine 2018)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce calculateur a-t-il une valeur médicale individuelle ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. PhenoAge est un outil épidémiologique populationnel, validé pour des analyses de groupes. Au niveau individuel, il indique une tendance mais ne pose aucun diagnostic. Tout résultat anormal d'un biomarqueur doit être discuté avec votre médecin traitant — c'est l'analyse clinique qui prime, pas le score composite."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  /* === DESIGN TOKENS NutricellScience === */
+  :root {
+    --teal-900: #042F2E;
+    --teal-800: #064E3B;
+    --teal-700: #047857;
+    --teal-600: #059669;
+    --teal-500: #10B981;
+    --teal-400: #34D399;
+    --teal-50:  #ECFDF5;
+    --emerald-primary: #01696F;
+    --slate-900: #0F172A;
+    --slate-700: #334155;
+    --slate-500: #64748B;
+    --slate-300: #CBD5E1;
+    --slate-100: #F1F5F9;
+    --slate-50:  #F8FAFC;
+    --amber-100: #FEF3C7;
+    --amber-700: #B45309;
+    --rose-100:  #FFE4E6;
+    --rose-700:  #BE123C;
+    --blue-50:   #EFF6FF;
+    --blue-700:  #1D4ED8;
+    --bg: #FAFBFC;
+    --surface: #FFFFFF;
+    --border: #E2E8F0;
+    --text: #1F2A37;
+    --text-muted: #64748B;
+    --radius: 10px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.10);
+    --max-w: 980px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+
+  /* === HEADER === */
+  header.hero {
+    background: linear-gradient(135deg, var(--emerald-primary) 0%, var(--teal-800) 100%);
+    color: white;
+    padding: 56px 0 80px;
+  }
+  .lang-switcher {
+    position: absolute; top: 16px; right: 20px;
+    display: flex; gap: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 999px; padding: 4px;
+    font-size: 13px; font-weight: 600;
+  }
+  .lang-switcher button {
+    background: transparent; border: 0; color: white;
+    padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    font: inherit;
+  }
+  .lang-switcher button.active {
+    background: white; color: var(--teal-800);
+  }
+  header.hero { position: relative; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 5px 14px;
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    border-radius: 999px; font-weight: 700;
+    margin-bottom: 18px;
+  }
+  header.hero h1 {
+    margin: 0 0 12px 0;
+    font-size: 38px; line-height: 1.1; font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  header.hero p.lead {
+    margin: 0 0 6px 0;
+    font-size: 18px; opacity: 0.92; max-width: 720px;
+  }
+  header.hero p.byline {
+    margin-top: 18px; font-size: 14px; opacity: 0.85;
+  }
+
+  /* === MAIN CARD === */
+  main { margin-top: -50px; padding-bottom: 80px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    padding: 36px 32px;
+    margin-bottom: 28px;
+  }
+  .card h2 {
+    margin-top: 0; margin-bottom: 6px;
+    font-size: 22px; color: var(--emerald-primary); font-weight: 700;
+  }
+  .card h2 + p.sub {
+    margin-top: 0; margin-bottom: 22px;
+    color: var(--text-muted); font-size: 14.5px;
+  }
+  .card h3 {
+    margin: 26px 0 10px;
+    font-size: 16px; color: var(--teal-800); font-weight: 700;
+    letter-spacing: -0.005em;
+  }
+
+  /* === FORM === */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px 18px;
+  }
+  .field { display: flex; flex-direction: column; }
+  .field label {
+    font-size: 13px; font-weight: 600; color: var(--slate-700);
+    margin-bottom: 6px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .field label .unit {
+    font-weight: 400; font-size: 12px; color: var(--text-muted);
+  }
+  .field input {
+    font: inherit; font-size: 15px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field input:focus {
+    outline: none;
+    border-color: var(--teal-600);
+    box-shadow: 0 0 0 3px rgba(1, 105, 111, 0.12);
+  }
+  .field .hint {
+    font-size: 11px; color: var(--text-muted); margin-top: 4px;
+  }
+  .field input.invalid {
+    border-color: var(--rose-700);
+    background: var(--rose-100);
+  }
+
+  .actions {
+    margin-top: 28px;
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  button.primary, button.secondary {
+    font: inherit; font-size: 15px; font-weight: 700;
+    padding: 13px 22px;
+    border: 0; border-radius: 10px; cursor: pointer;
+    transition: all 0.15s;
+  }
+  button.primary {
+    background: var(--emerald-primary); color: white;
+    box-shadow: var(--shadow-md);
+  }
+  button.primary:hover { background: var(--teal-700); transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+  button.secondary {
+    background: var(--slate-100); color: var(--slate-700);
+  }
+  button.secondary:hover { background: var(--slate-300); }
+
+  /* === RESULT === */
+  .result-card {
+    background: linear-gradient(135deg, var(--teal-50) 0%, #FFFFFF 100%);
+    border: 2px solid var(--teal-500);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px;
+    margin-bottom: 24px;
+  }
+  .result-tile {
+    text-align: center;
+    padding: 18px 14px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .result-tile .label {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text-muted); font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .result-tile .value {
+    font-size: 36px; font-weight: 800; line-height: 1;
+    color: var(--emerald-primary);
+  }
+  .result-tile .value.accent-positive { color: var(--rose-700); }
+  .result-tile .value.accent-negative { color: var(--teal-600); }
+  .result-tile .sub { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+
+  .interp-box {
+    padding: 16px 20px;
+    border-radius: 10px;
+    border-left: 4px solid;
+    margin-top: 16px;
+    font-size: 14.5px;
+  }
+  .interp-good { background: var(--teal-50); border-color: var(--teal-600); color: var(--teal-800); }
+  .interp-neutral { background: var(--blue-50); border-color: var(--blue-700); color: var(--blue-700); }
+  .interp-warn { background: var(--amber-100); border-color: var(--amber-700); color: var(--amber-700); }
+  .interp-alert { background: var(--rose-100); border-color: var(--rose-700); color: var(--rose-700); }
+
+  /* === EDITORIAL === */
+  .content h2 { font-size: 24px; color: var(--emerald-primary); margin-top: 0; }
+  .content h3 { font-size: 17px; color: var(--teal-800); }
+  .content p, .content li { font-size: 15.5px; }
+  .content ul { padding-left: 20px; }
+  .content li { margin-bottom: 6px; }
+
+  table.compare {
+    width: 100%; border-collapse: collapse; margin: 14px 0;
+    font-size: 14px;
+  }
+  table.compare th, table.compare td {
+    border: 1px solid var(--border); padding: 9px 11px; text-align: left;
+    vertical-align: top;
+  }
+  table.compare th {
+    background: var(--emerald-primary); color: white; font-weight: 700;
+  }
+  table.compare tr:nth-child(even) td { background: var(--slate-50); }
+
+  .disclaimer {
+    background: var(--amber-100);
+    border-left: 4px solid var(--amber-700);
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #78350f;
+    margin: 22px 0;
+  }
+  .disclaimer strong { color: #78350f; }
+
+  details {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    background: white;
+  }
+  details[open] { border-color: var(--teal-500); }
+  details summary {
+    cursor: pointer; font-weight: 600; font-size: 15.5px;
+    color: var(--teal-800);
+    list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after {
+    content: "+"; font-size: 22px; color: var(--teal-600);
+    transition: transform 0.2s;
+  }
+  details[open] summary::after { content: "−"; }
+  details > *:not(summary) { margin-top: 10px; font-size: 14.5px; }
+
+  /* === FOOTER === */
+  footer {
+    background: var(--slate-900); color: #cbd5e1;
+    padding: 30px 0 20px; text-align: center; font-size: 13px;
+  }
+  footer a { color: var(--teal-400); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer .footer-row { margin: 6px 0; }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 600px) {
+    header.hero { padding: 50px 0 70px; }
+    header.hero h1 { font-size: 28px; }
+    header.hero p.lead { font-size: 16px; }
+    .card { padding: 24px 18px; }
+    .result-tile .value { font-size: 28px; }
+    .lang-switcher { top: 12px; right: 12px; }
+  }
+
+  /* === LOGO SVG === */
+  .logo {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: white; font-weight: 700; font-size: 14px;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    margin-bottom: 22px;
+    opacity: 0.95;
+  }
+  .logo svg { flex-shrink: 0; }
+
+  /* Print-friendly */
+  @media print {
+    header.hero { background: none; color: black; padding: 20px 0; }
+    .lang-switcher, .actions, footer { display: none; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+    .result-card { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="lang-switcher" role="group" aria-label="Language">
+      <button class="active" id="lang-fr" onclick="setLang('fr')">FR</button>
+      <button id="lang-en" onclick="setLang('en')">EN</button>
+    </div>
+    <div class="logo" aria-label="NutricellScience">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+        <path d="M10 16 Q16 8 22 16 Q16 24 10 16 Z" fill="currentColor" opacity="0.85"/>
+        <circle cx="16" cy="16" r="3" fill="white"/>
+      </svg>
+      <span>NutricellScience</span>
+    </div>
+    <span class="badge" data-i18n="badge">Outil clinique gratuit · Evidence-based</span>
+    <h1 data-i18n="title">Calculateur d'Âge Biologique PhenoAge</h1>
+    <p class="lead" data-i18n="lead">Estimez votre âge biologique à partir d'un bilan sanguin standard. Formule scientifique validée (Levine 2018, PLOS Medicine, NHANES) — gratuit, sans inscription, sans traçage.</p>
+    <p class="byline" data-i18n="byline">Par Dr Jean-Etienne Podik · médecin de santé publique · NutricellScience.blog</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ============= CALCULATEUR ============= -->
+  <section class="card" id="calculator">
+    <h2 data-i18n="calc.title">🧮 Saisissez vos biomarqueurs</h2>
+    <p class="sub" data-i18n="calc.sub">9 valeurs accessibles dans un bilan sanguin standard (généralement remboursé en France). Unités SI — adaptez si nécessaire.</p>
+
+    <form id="phenoForm" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="age">
+            <span data-i18n="f.age">Âge chronologique</span>
+            <span class="unit" data-i18n="u.years">ans</span>
+          </label>
+          <input type="number" id="age" min="18" max="100" step="1" required>
+          <span class="hint" data-i18n="h.age">18–100 ans</span>
+        </div>
+
+        <div class="field">
+          <label for="albumin">
+            <span data-i18n="f.alb">Albumine</span>
+            <span class="unit">g/L</span>
+          </label>
+          <input type="number" id="albumin" min="20" max="60" step="0.1" required>
+          <span class="hint" data-i18n="h.alb">Normale : 35–50 g/L</span>
+        </div>
+
+        <div class="field">
+          <label for="creatinine">
+            <span data-i18n="f.creat">Créatinine</span>
+            <span class="unit">µmol/L</span>
+          </label>
+          <input type="number" id="creatinine" min="20" max="700" step="1" required>
+          <span class="hint" data-i18n="h.creat">F : 45–90 · H : 60–110</span>
+        </div>
+
+        <div class="field">
+          <label for="glucose">
+            <span data-i18n="f.gluc">Glucose à jeun</span>
+            <span class="unit">mmol/L</span>
+          </label>
+          <input type="number" id="glucose" min="2" max="30" step="0.01" required>
+          <span class="hint" data-i18n="h.gluc">Normale : 3,9–5,5 · diabète ≥ 7,0</span>
+        </div>
+
+        <div class="field">
+          <label for="crp">
+            <span data-i18n="f.crp">CRP (Protéine C-Réactive)</span>
+            <span class="unit">mg/L</span>
+          </label>
+          <input type="number" id="crp" min="0.01" max="200" step="0.01" required>
+          <span class="hint" data-i18n="h.crp">Normale : &lt; 3 (hs-CRP idéal &lt; 1)</span>
+        </div>
+
+        <div class="field">
+          <label for="lymph">
+            <span data-i18n="f.lymph">Lymphocytes</span>
+            <span class="unit">%</span>
+          </label>
+          <input type="number" id="lymph" min="1" max="80" step="0.1" required>
+          <span class="hint" data-i18n="h.lymph">Normale : 20–40 %</span>
+        </div>
+
+        <div class="field">
+          <label for="mcv">
+            <span data-i18n="f.mcv">VGM (volume globulaire moyen)</span>
+            <span class="unit">fL</span>
+          </label>
+          <input type="number" id="mcv" min="60" max="130" step="0.1" required>
+          <span class="hint" data-i18n="h.mcv">Normale : 80–100 fL</span>
+        </div>
+
+        <div class="field">
+          <label for="rdw">
+            <span data-i18n="f.rdw">IDR (RDW-CV)</span>
+            <span class="unit">%</span>
+          </label>
+          <input type="number" id="rdw" min="8" max="30" step="0.1" required>
+          <span class="hint" data-i18n="h.rdw">Normale : 11,5–14,5 %</span>
+        </div>
+
+        <div class="field">
+          <label for="alp">
+            <span data-i18n="f.alp">Phosphatase alcaline (PAL)</span>
+            <span class="unit">U/L</span>
+          </label>
+          <input type="number" id="alp" min="10" max="500" step="1" required>
+          <span class="hint" data-i18n="h.alp">Normale adulte : 40–130 U/L</span>
+        </div>
+
+        <div class="field">
+          <label for="wbc">
+            <span data-i18n="f.wbc">Leucocytes (numération)</span>
+            <span class="unit">10³/µL</span>
+          </label>
+          <input type="number" id="wbc" min="1" max="50" step="0.01" required>
+          <span class="hint" data-i18n="h.wbc">Normale : 4,0–10,0</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary" data-i18n="btn.calc">Calculer mon âge biologique</button>
+        <button type="button" class="secondary" onclick="loadExample()" data-i18n="btn.example">Charger un exemple</button>
+        <button type="button" class="secondary" onclick="resetForm()" data-i18n="btn.reset">Réinitialiser</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============= RÉSULTAT ============= -->
+  <section id="result-section" style="display:none">
+    <div class="result-card">
+      <h2 style="margin-top:0" data-i18n="result.title">📊 Votre résultat PhenoAge</h2>
+
+      <div class="result-grid">
+        <div class="result-tile">
+          <div class="label" data-i18n="result.chrono">Âge chronologique</div>
+          <div class="value" id="r-chrono">—</div>
+          <div class="sub" data-i18n="u.years">ans</div>
+        </div>
+        <div class="result-tile">
+          <div class="label" data-i18n="result.pheno">Âge biologique (PhenoAge)</div>
+          <div class="value" id="r-pheno">—</div>
+          <div class="sub" data-i18n="u.years">ans</div>
+        </div>
+        <div class="result-tile">
+          <div class="label" data-i18n="result.accel">Accélération phénotypique</div>
+          <div class="value" id="r-accel">—</div>
+          <div class="sub" data-i18n="result.accel.sub">ans (positif = vieillissement accéléré)</div>
+        </div>
+        <div class="result-tile">
+          <div class="label" data-i18n="result.mortality">Score mortalité 10 ans</div>
+          <div class="value" id="r-mortality">—</div>
+          <div class="sub" data-i18n="result.mortality.sub">% (cohorte de référence)</div>
+        </div>
+      </div>
+
+      <div id="interpretation"></div>
+    </div>
+
+    <div class="disclaimer">
+      <strong data-i18n="disclaimer.title">⚠️ Important :</strong>
+      <span data-i18n="disclaimer.text"> PhenoAge est un outil épidémiologique de recherche. Il ne pose aucun diagnostic individuel. Un résultat ne remplace jamais l'avis d'un médecin. En cas de biomarqueur anormal, consultez votre médecin traitant.</span>
+    </div>
+  </section>
+
+  <!-- ============= MÉTHODE ============= -->
+  <section class="card content">
+    <h2 data-i18n="m.title">🔬 La méthode PhenoAge en détail</h2>
+
+    <p data-i18n="m.intro">PhenoAge a été développé par <strong>Morgan Levine et al. (2018)</strong> et publié dans <em>PLOS Medicine</em>. La formule combine 9 biomarqueurs sanguins routiniers avec l'âge chronologique pour estimer le risque de mortalité à 10 ans, puis traduit ce risque en équivalent-âge via un modèle de Gompertz.</p>
+
+    <h3 data-i18n="m.steps">Les étapes du calcul</h3>
+    <ol>
+      <li data-i18n="m.step1"><strong>Combinaison linéaire</strong> des 9 biomarqueurs + âge → score linéaire (xb)</li>
+      <li data-i18n="m.step2"><strong>Conversion en risque de mortalité à 10 ans</strong> via la fonction de Gompertz</li>
+      <li data-i18n="m.step3"><strong>Projection en âge équivalent</strong> : à quel âge la mortalité moyenne dans la cohorte de référence correspond-elle à mon risque ?</li>
+    </ol>
+
+    <h3 data-i18n="m.formula">La formule de Levine</h3>
+    <pre style="background:var(--slate-50);padding:14px;border-radius:8px;font-size:12.5px;overflow-x:auto;line-height:1.5">xb = −19,907
+     − 0,0336 × albumine (g/L)
+     + 0,0095 × créatinine (µmol/L)
+     + 0,1953 × glucose (mmol/L)
+     + 0,0954 × ln(CRP en mg/dL)
+     − 0,0120 × lymphocytes (%)
+     + 0,0268 × VGM (fL)
+     + 0,3306 × RDW (%)
+     + 0,00188 × PAL (U/L)
+     + 0,0554 × leucocytes (10³/µL)
+     + 0,0804 × âge (années)
+
+Mortalité = 1 − exp(−exp(xb) × (exp(0,0077 × 120) − 1) / 0,0077)
+PhenoAge = 141,50 + ln(−0,00553 × ln(1 − Mortalité)) / 0,090165</pre>
+
+    <h3 data-i18n="m.valid">Validation scientifique</h3>
+    <ul>
+      <li data-i18n="m.valid1">Développé sur <strong>NHANES III</strong> (n = 9 926, suivi de 20 ans).</li>
+      <li data-i18n="m.valid2"><strong>Hazard ratio</strong> par SD d'accélération phénotypique : 1,14 [IC 95 % 1,10–1,18] pour la mortalité toutes causes.</li>
+      <li data-i18n="m.valid3">Validé sur cohortes indépendantes (UK Biobank n &gt; 400 000, Framingham, Rotterdam Study).</li>
+      <li data-i18n="m.valid4">Corrélation modérée avec DNAm PhenoAge (méthylation, r ≈ 0,5).</li>
+    </ul>
+  </section>
+
+  <!-- ============= COMPARAISON TESTS ÉPIGÉNÉTIQUES ============= -->
+  <section class="card content">
+    <h2 data-i18n="cmp.title">💰 PhenoAge vs tests épigénétiques : que choisir ?</h2>
+    <p data-i18n="cmp.intro">Les tests épigénétiques commerciaux (TruDiagnostic, Elysium Index, MyDNAge…) coûtent généralement 250–500 €. PhenoAge offre un excellent compromis prix/information pour la majorité des utilisateurs.</p>
+
+    <table class="compare">
+      <thead>
+        <tr>
+          <th data-i18n="cmp.col.crit">Critère</th>
+          <th>PhenoAge</th>
+          <th>DNAm PhenoAge / GrimAge / DunedinPACE</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-i18n="cmp.row1">Coût</td>
+          <td><strong style="color:var(--teal-700)" data-i18n="cmp.row1.a">Gratuit (bilan déjà prescrit)</strong></td>
+          <td data-i18n="cmp.row1.b">250–500 €, parfois 800 €</td>
+        </tr>
+        <tr>
+          <td data-i18n="cmp.row2">Type de biomarqueur</td>
+          <td data-i18n="cmp.row2.a">9 analyses sanguines courantes</td>
+          <td data-i18n="cmp.row2.b">Méthylation de l'ADN (puce Illumina EPIC)</td>
+        </tr>
+        <tr>
+          <td data-i18n="cmp.row3">Prédiction mortalité</td>
+          <td data-i18n="cmp.row3.a">HR 1,14 / SD</td>
+          <td data-i18n="cmp.row3.b">HR 1,7–2,0 / SD (GrimAge)</td>
+        </tr>
+        <tr>
+          <td data-i18n="cmp.row4">Disponibilité en France</td>
+          <td data-i18n="cmp.row4.a">Immédiate (bilan standard)</td>
+          <td data-i18n="cmp.row4.b">Envoi salive à l'étranger (USA/UK)</td>
+        </tr>
+        <tr>
+          <td data-i18n="cmp.row5">Sensibilité aux interventions</td>
+          <td data-i18n="cmp.row5.a">Modérée (semaines-mois)</td>
+          <td data-i18n="cmp.row5.b">Élevée (DunedinPACE répété)</td>
+        </tr>
+        <tr>
+          <td data-i18n="cmp.row6">Validation indépendante</td>
+          <td data-i18n="cmp.row6.a">Très forte (50+ études)</td>
+          <td data-i18n="cmp.row6.b">Forte (GrimAge), émergente (DunedinPACE)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 data-i18n="cmp.rec">Recommandation pratique</h3>
+    <ul>
+      <li data-i18n="cmp.rec1"><strong>Suivi annuel</strong> : PhenoAge avec votre bilan habituel — coût marginal nul.</li>
+      <li data-i18n="cmp.rec2"><strong>Monitoring d'intervention</strong> (jeûne, rapamycine, exercice…) : DunedinPACE est plus sensible aux changements à court terme.</li>
+      <li data-i18n="cmp.rec3"><strong>Cas particulier</strong> (inflammation chronique, MICI, IRC) : PhenoAge peut surestimer l'âge biologique — interpréter avec prudence.</li>
+    </ul>
+  </section>
+
+  <!-- ============= LIMITES ============= -->
+  <section class="card content">
+    <h2 data-i18n="lim.title">⚠️ Limites cliniques à connaître</h2>
+
+    <ol>
+      <li data-i18n="lim.1"><strong>Outil populationnel, pas individuel</strong> — Validé sur cohortes ; l'incertitude individuelle est large (IC ± 5–10 ans). Un résultat ponctuel se compare à votre tendance personnelle, pas à un seuil universel.</li>
+      <li data-i18n="lim.2"><strong>Sensible aux fluctuations aiguës</strong> — Infection, sport intense récent, stress aigu, déshydratation : CRP, leucocytes, créatinine fluctuent. <strong>Effectuer le bilan à distance d'événements aigus</strong> (3–4 semaines minimum).</li>
+      <li data-i18n="lim.3"><strong>Biaisé par certaines pathologies</strong> — Insuffisance rénale chronique (créatinine), MICI (CRP), insuffisance hépatique (albumine, PAL), tabagisme actif (leucocytes). Le score reflète la maladie autant que le vieillissement.</li>
+      <li data-i18n="lim.4"><strong>Pas validé chez les &lt; 18 ans</strong> — La cohorte de développement (NHANES III) inclut des adultes ; l'application pédiatrique n'est pas recommandée.</li>
+      <li data-i18n="lim.5"><strong>Variations inter-laboratoires</strong> — Particulièrement pour la CRP (hs-CRP vs CRP standard) et la PAL. Utilisez toujours le même laboratoire pour le suivi.</li>
+      <li data-i18n="lim.6"><strong>Ne mesure pas tout</strong> — Sarcopénie, fonction cognitive, cardio-respiratoire (VO₂max), épigénétique fine ne sont pas capturées. Compléter par d'autres marqueurs (HOMA-IR, ApoB, VO₂max, force de préhension).</li>
+    </ol>
+  </section>
+
+  <!-- ============= FAQ ============= -->
+  <section class="card content">
+    <h2 data-i18n="faq.title">❓ Questions fréquentes</h2>
+
+    <details>
+      <summary data-i18n="faq.q1">Quel bilan demander à mon médecin pour utiliser ce calculateur ?</summary>
+      <p data-i18n="faq.a1">Un <strong>NFS complète</strong> (numération formule sanguine — couvre lymphocytes %, leucocytes, VGM, RDW), un <strong>bilan biochimique standard</strong> (albumine, créatinine, glucose à jeun, phosphatase alcaline), et une <strong>CRP</strong> (idéalement hs-CRP pour les valeurs basses &lt; 5 mg/L). La plupart sont remboursés en France lors d'un bilan annuel motivé. Coût en libéral non remboursé : ~30–50 €.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.q2">Mon âge biologique est-il plus élevé que mon âge réel — c'est grave ?</summary>
+      <p data-i18n="faq.a2">Pas immédiatement. Une accélération de +1 à +3 ans est dans la zone d'incertitude statistique. Au-delà de +5 ans, et si elle est confirmée sur plusieurs mois, cela mérite d'examiner avec votre médecin les biomarqueurs hors-cible (souvent CRP, glucose, RDW). Les interventions efficaces : sommeil régulier 7–8 h, activité aérobie zone 2 (≥ 150 min/semaine), alimentation méditerranéenne, abandon du tabac, gestion du poids.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.q3">À quelle fréquence refaire le calcul ?</summary>
+      <p data-i18n="faq.a3">Idéalement <strong>1 fois par an</strong> à distance d'événement aigu. En cas d'intervention significative (perte de poids, début rapamycine, changement diététique majeur), 3–6 mois suffisent à voir un signal. Ne pas recalculer chaque mois — le bruit biologique dépasse le signal.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.q4">PhenoAge marche-t-il aussi bien pour les femmes que pour les hommes ?</summary>
+      <p data-i18n="faq.a4">La formule originale de Levine n'est pas stratifiée par sexe — elle a été développée sur une cohorte mixte. Les performances sont comparables chez les deux sexes (Liu et al. 2018), mais la créatinine étant plus basse chez les femmes, l'interprétation absolue des valeurs requiert prudence — l'<strong>évolution dans le temps</strong> est plus informative que la valeur ponctuelle.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.q5">Mes données restent-elles confidentielles ?</summary>
+      <p data-i18n="faq.a5"><strong>100 % oui.</strong> Tous les calculs sont exécutés localement dans votre navigateur (JavaScript côté client). Aucune donnée n'est envoyée à un serveur, aucun cookie de traçage, aucune analytique externe. Vous pouvez débrancher Internet après le chargement de la page : le calculateur fonctionne hors ligne.</p>
+    </details>
+
+    <details>
+      <summary data-i18n="faq.q6">Puis-je utiliser ce calculateur dans ma pratique clinique ?</summary>
+      <p data-i18n="faq.a6">Le calculateur reprend la formule publiée Levine 2018 et la rend accessible. Il est destiné à l'éducation thérapeutique et la sensibilisation patient. Pour un usage clinique formel, référez-vous à la publication originale (Levine et al., <em>PLOS Medicine</em>, 2018) et à votre cadre réglementaire local (PhenoAge n'a pas de statut de dispositif médical).</p>
+    </details>
+  </section>
+
+  <!-- ============= RÉFÉRENCES ============= -->
+  <section class="card content">
+    <h2 data-i18n="ref.title">📚 Références scientifiques</h2>
+    <ol style="font-size:13.5px;line-height:1.55">
+      <li>Levine ME, Lu AT, Quach A, et al. <strong>An epigenetic biomarker of aging for lifespan and healthspan.</strong> <em>Aging (Albany NY)</em>. 2018;10(4):573-591. <a href="https://doi.org/10.18632/aging.101414" target="_blank" rel="noopener">doi:10.18632/aging.101414</a></li>
+      <li>Liu Z, Kuo PL, Horvath S, et al. <strong>A new aging measure captures morbidity and mortality risk across diverse subpopulations from NHANES IV: A cohort study.</strong> <em>PLOS Medicine</em>. 2018;15(12):e1002718. <a href="https://doi.org/10.1371/journal.pmed.1002718" target="_blank" rel="noopener">doi:10.1371/journal.pmed.1002718</a></li>
+      <li>Kuo CL, Pilling LC, Liu Z, et al. <strong>Genetic associations for PhenoAge.</strong> <em>Aging Cell</em>. 2021;20(6):e13376. <a href="https://doi.org/10.1111/acel.13376" target="_blank" rel="noopener">doi:10.1111/acel.13376</a></li>
+      <li>Belsky DW, Caspi A, Corcoran DL, et al. <strong>DunedinPACE, a DNA methylation biomarker of the pace of aging.</strong> <em>eLife</em>. 2022;11:e73420. <a href="https://doi.org/10.7554/eLife.73420" target="_blank" rel="noopener">doi:10.7554/eLife.73420</a></li>
+      <li>Lu AT, Quach A, Wilson JG, et al. <strong>DNA methylation GrimAge strongly predicts lifespan and healthspan.</strong> <em>Aging (Albany NY)</em>. 2019;11(2):303-327. <a href="https://doi.org/10.18632/aging.101684" target="_blank" rel="noopener">doi:10.18632/aging.101684</a></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p class="footer-row"><strong>NutricellScience.blog</strong> — <span data-i18n="footer.tagline">Science, microbiote, longévité evidence-based</span></p>
+    <p class="footer-row"><span data-i18n="footer.author">Auteur :</span> <a href="https://nutricellscience.blog/auteur/">Dr Jean-Etienne Podik</a> · <a href="https://nutricellscience.blog/mentions-legales/" data-i18n="footer.legal">Mentions légales</a> · <a href="https://nutricellscience.blog/contact/">Contact</a></p>
+    <p class="footer-row" style="margin-top:10px;font-size:11.5px;opacity:0.6">© 2026 NutricellScience · CC BY 4.0 · v1.0 · <span data-i18n="footer.lastmod">Mise à jour : 25 juin 2026</span></p>
+  </div>
+</footer>
+
+<script>
+// =========================================================================
+// PHENOAGE CALCULATOR — Levine 2018 implementation
+// Coefficients verified against EmpireCalc / DNAmPhenoAge gen-1 spreadsheet
+// All inputs in SI units (FR-friendly) — conversions to algorithm units inside
+// =========================================================================
+
+function computePhenoAge(inputs) {
+  // SI → algorithm units
+  const albumin = inputs.albumin;                     // g/L (déjà bon)
+  const creatinine = inputs.creatinine;               // µmol/L (déjà bon)
+  const glucose = inputs.glucose;                     // mmol/L (déjà bon)
+  const crp_mg_dL = inputs.crp / 10;                  // mg/L → mg/dL
+  const ln_crp = Math.log(Math.max(crp_mg_dL, 0.001)); // ln(CRP)
+  const lymph = inputs.lymph;                         // %
+  const mcv = inputs.mcv;                             // fL
+  const rdw = inputs.rdw;                             // %
+  const alp = inputs.alp;                             // U/L
+  const wbc = inputs.wbc;                             // 10³/µL
+  const age = inputs.age;                             // years
+
+  // Linear predictor xb (Levine 2018, with intercept −19.907)
+  const xb = -19.907
+    + (-0.0336) * albumin
+    + ( 0.0095) * creatinine
+    + ( 0.1953) * glucose
+    + ( 0.0954) * ln_crp
+    + (-0.0120) * lymph
+    + ( 0.0268) * mcv
+    + ( 0.3306) * rdw
+    + ( 0.00188) * alp
+    + ( 0.0554) * wbc
+    + ( 0.0804) * age;
+
+  // 10-year mortality risk (Gompertz)
+  const gamma = 0.0077;
+  const M = 1 - Math.exp( -Math.exp(xb) * (Math.exp(gamma * 120) - 1) / gamma );
+
+  // PhenoAge mapping (Gompertz inversion)
+  const M_clamped = Math.min(Math.max(M, 1e-9), 1 - 1e-9);
+  const phenoAge = 141.50 + Math.log(-0.00553 * Math.log(1 - M_clamped)) / 0.090165;
+
+  return {
+    phenoAge: phenoAge,
+    accel: phenoAge - age,
+    mortality10y: M * 100,
+    xb: xb
+  };
+}
+
+// =========================================================================
+// FORM HANDLING
+// =========================================================================
+
+document.getElementById('phenoForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const inputs = {
+    age: parseFloat(document.getElementById('age').value),
+    albumin: parseFloat(document.getElementById('albumin').value),
+    creatinine: parseFloat(document.getElementById('creatinine').value),
+    glucose: parseFloat(document.getElementById('glucose').value),
+    crp: parseFloat(document.getElementById('crp').value),
+    lymph: parseFloat(document.getElementById('lymph').value),
+    mcv: parseFloat(document.getElementById('mcv').value),
+    rdw: parseFloat(document.getElementById('rdw').value),
+    alp: parseFloat(document.getElementById('alp').value),
+    wbc: parseFloat(document.getElementById('wbc').value)
+  };
+
+  // Validation
+  let allValid = true;
+  for (const key in inputs) {
+    const el = document.getElementById(key);
+    if (isNaN(inputs[key]) || inputs[key] <= 0) {
+      el.classList.add('invalid');
+      allValid = false;
+    } else {
+      el.classList.remove('invalid');
+    }
+  }
+  if (!allValid) {
+    alert(currentLang === 'fr'
+      ? 'Veuillez remplir tous les champs avec des valeurs positives.'
+      : 'Please fill all fields with positive values.');
+    return;
+  }
+
+  const result = computePhenoAge(inputs);
+  displayResult(inputs.age, result);
+});
+
+function displayResult(age, result) {
+  const section = document.getElementById('result-section');
+  section.style.display = 'block';
+
+  document.getElementById('r-chrono').textContent = age.toFixed(0);
+  document.getElementById('r-pheno').textContent = result.phenoAge.toFixed(1);
+
+  const accelEl = document.getElementById('r-accel');
+  const accel = result.accel;
+  accelEl.textContent = (accel >= 0 ? '+' : '') + accel.toFixed(1);
+  accelEl.className = 'value ' + (accel > 0 ? 'accent-positive' : 'accent-negative');
+
+  document.getElementById('r-mortality').textContent = result.mortality10y.toFixed(1);
+
+  // Interpretation
+  const interp = document.getElementById('interpretation');
+  let cls, msg;
+  if (accel <= -3) {
+    cls = 'interp-good';
+    msg = currentLang === 'fr'
+      ? '<strong>Excellent :</strong> Votre âge biologique est nettement inférieur à votre âge chronologique. Maintenez votre hygiène de vie actuelle (sommeil, activité physique, alimentation, gestion du stress).'
+      : '<strong>Excellent:</strong> Your biological age is significantly lower than your chronological age. Maintain your current lifestyle (sleep, physical activity, diet, stress management).';
+  } else if (accel <= 0) {
+    cls = 'interp-good';
+    msg = currentLang === 'fr'
+      ? '<strong>Très bon :</strong> Votre âge biologique est légèrement inférieur ou égal à votre âge chronologique. C\'est un signal positif. Continuez votre routine actuelle.'
+      : '<strong>Very good:</strong> Your biological age is slightly lower than or equal to your chronological age. Keep up your current routine.';
+  } else if (accel <= 3) {
+    cls = 'interp-neutral';
+    msg = currentLang === 'fr'
+      ? '<strong>Dans la norme :</strong> Une accélération de 0 à +3 ans reste dans la zone d\'incertitude statistique (IC ± 5 ans). Refaites le calcul dans 6–12 mois pour confirmer la tendance.'
+      : '<strong>Within range:</strong> An acceleration of 0 to +3 years remains within statistical uncertainty (CI ± 5 years). Re-test in 6–12 months to confirm the trend.';
+  } else if (accel <= 6) {
+    cls = 'interp-warn';
+    msg = currentLang === 'fr'
+      ? '<strong>À surveiller :</strong> Une accélération de +3 à +6 ans suggère une charge inflammatoire ou métabolique. Examinez les biomarqueurs hors-cible avec votre médecin (CRP, glucose, RDW notamment).'
+      : '<strong>Worth monitoring:</strong> An acceleration of +3 to +6 years suggests inflammatory or metabolic burden. Review out-of-range biomarkers with your physician (CRP, glucose, RDW in particular).';
+  } else {
+    cls = 'interp-alert';
+    msg = currentLang === 'fr'
+      ? '<strong>Significatif :</strong> Une accélération &gt; +6 ans est cliniquement significative. Une consultation médicale est recommandée pour identifier la cause (inflammation chronique, syndrome métabolique, pathologie rénale ou hépatique) et un plan thérapeutique.'
+      : '<strong>Significant:</strong> An acceleration &gt; +6 years is clinically significant. A medical consultation is recommended to identify the cause (chronic inflammation, metabolic syndrome, kidney or liver disease) and a therapeutic plan.';
+  }
+  interp.innerHTML = '<div class="interp-box ' + cls + '">' + msg + '</div>';
+
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function loadExample() {
+  // Example: healthy 45 y/o
+  document.getElementById('age').value = 45;
+  document.getElementById('albumin').value = 45;
+  document.getElementById('creatinine').value = 75;
+  document.getElementById('glucose').value = 5.0;
+  document.getElementById('crp').value = 0.8;
+  document.getElementById('lymph').value = 32;
+  document.getElementById('mcv').value = 90;
+  document.getElementById('rdw').value = 12.8;
+  document.getElementById('alp').value = 70;
+  document.getElementById('wbc').value = 5.5;
+}
+
+function resetForm() {
+  document.getElementById('phenoForm').reset();
+  document.getElementById('result-section').style.display = 'none';
+  document.querySelectorAll('input').forEach(el => el.classList.remove('invalid'));
+}
+
+// =========================================================================
+// I18N (FR / EN)
+// =========================================================================
+const translations = {
+  fr: {
+    'badge': 'Outil clinique gratuit · Evidence-based',
+    'title': "Calculateur d'Âge Biologique PhenoAge",
+    'lead': "Estimez votre âge biologique à partir d'un bilan sanguin standard. Formule scientifique validée (Levine 2018, PLOS Medicine, NHANES) — gratuit, sans inscription, sans traçage.",
+    'byline': 'Par Dr Jean-Etienne Podik · médecin de santé publique · NutricellScience.blog',
+    'calc.title': '🧮 Saisissez vos biomarqueurs',
+    'calc.sub': '9 valeurs accessibles dans un bilan sanguin standard (généralement remboursé en France). Unités SI — adaptez si nécessaire.',
+    'f.age': 'Âge chronologique', 'u.years': 'ans', 'h.age': '18–100 ans',
+    'f.alb': 'Albumine', 'h.alb': 'Normale : 35–50 g/L',
+    'f.creat': 'Créatinine', 'h.creat': 'F : 45–90 · H : 60–110',
+    'f.gluc': 'Glucose à jeun', 'h.gluc': 'Normale : 3,9–5,5 · diabète ≥ 7,0',
+    'f.crp': 'CRP (Protéine C-Réactive)', 'h.crp': 'Normale : < 3 (hs-CRP idéal < 1)',
+    'f.lymph': 'Lymphocytes', 'h.lymph': 'Normale : 20–40 %',
+    'f.mcv': 'VGM (volume globulaire moyen)', 'h.mcv': 'Normale : 80–100 fL',
+    'f.rdw': 'IDR (RDW-CV)', 'h.rdw': 'Normale : 11,5–14,5 %',
+    'f.alp': 'Phosphatase alcaline (PAL)', 'h.alp': 'Normale adulte : 40–130 U/L',
+    'f.wbc': 'Leucocytes (numération)', 'h.wbc': 'Normale : 4,0–10,0',
+    'btn.calc': 'Calculer mon âge biologique',
+    'btn.example': 'Charger un exemple',
+    'btn.reset': 'Réinitialiser',
+    'result.title': '📊 Votre résultat PhenoAge',
+    'result.chrono': 'Âge chronologique',
+    'result.pheno': 'Âge biologique (PhenoAge)',
+    'result.accel': 'Accélération phénotypique',
+    'result.accel.sub': 'ans (positif = vieillissement accéléré)',
+    'result.mortality': 'Score mortalité 10 ans',
+    'result.mortality.sub': '% (cohorte de référence)',
+    'disclaimer.title': '⚠️ Important :',
+    'disclaimer.text': " PhenoAge est un outil épidémiologique de recherche. Il ne pose aucun diagnostic individuel. Un résultat ne remplace jamais l'avis d'un médecin. En cas de biomarqueur anormal, consultez votre médecin traitant.",
+    'm.title': '🔬 La méthode PhenoAge en détail',
+    'm.intro': "PhenoAge a été développé par <strong>Morgan Levine et al. (2018)</strong> et publié dans <em>PLOS Medicine</em>. La formule combine 9 biomarqueurs sanguins routiniers avec l'âge chronologique pour estimer le risque de mortalité à 10 ans, puis traduit ce risque en équivalent-âge via un modèle de Gompertz.",
+    'm.steps': 'Les étapes du calcul',
+    'm.step1': '<strong>Combinaison linéaire</strong> des 9 biomarqueurs + âge → score linéaire (xb)',
+    'm.step2': '<strong>Conversion en risque de mortalité à 10 ans</strong> via la fonction de Gompertz',
+    'm.step3': "<strong>Projection en âge équivalent</strong> : à quel âge la mortalité moyenne dans la cohorte de référence correspond-elle à mon risque ?",
+    'm.formula': 'La formule de Levine',
+    'm.valid': 'Validation scientifique',
+    'm.valid1': 'Développé sur <strong>NHANES III</strong> (n = 9 926, suivi de 20 ans).',
+    'm.valid2': "<strong>Hazard ratio</strong> par SD d'accélération phénotypique : 1,14 [IC 95 % 1,10–1,18] pour la mortalité toutes causes.",
+    'm.valid3': 'Validé sur cohortes indépendantes (UK Biobank n &gt; 400 000, Framingham, Rotterdam Study).',
+    'm.valid4': 'Corrélation modérée avec DNAm PhenoAge (méthylation, r ≈ 0,5).',
+    'cmp.title': '💰 PhenoAge vs tests épigénétiques : que choisir ?',
+    'cmp.intro': "Les tests épigénétiques commerciaux (TruDiagnostic, Elysium Index, MyDNAge…) coûtent généralement 250–500 €. PhenoAge offre un excellent compromis prix/information pour la majorité des utilisateurs.",
+    'cmp.col.crit': 'Critère',
+    'cmp.row1': 'Coût', 'cmp.row1.a': 'Gratuit (bilan déjà prescrit)', 'cmp.row1.b': '250–500 €, parfois 800 €',
+    'cmp.row2': 'Type de biomarqueur', 'cmp.row2.a': '9 analyses sanguines courantes', 'cmp.row2.b': "Méthylation de l'ADN (puce Illumina EPIC)",
+    'cmp.row3': 'Prédiction mortalité', 'cmp.row3.a': 'HR 1,14 / SD', 'cmp.row3.b': 'HR 1,7–2,0 / SD (GrimAge)',
+    'cmp.row4': 'Disponibilité en France', 'cmp.row4.a': 'Immédiate (bilan standard)', 'cmp.row4.b': "Envoi salive à l'étranger (USA/UK)",
+    'cmp.row5': 'Sensibilité aux interventions', 'cmp.row5.a': 'Modérée (semaines-mois)', 'cmp.row5.b': 'Élevée (DunedinPACE répété)',
+    'cmp.row6': 'Validation indépendante', 'cmp.row6.a': 'Très forte (50+ études)', 'cmp.row6.b': 'Forte (GrimAge), émergente (DunedinPACE)',
+    'cmp.rec': 'Recommandation pratique',
+    'cmp.rec1': '<strong>Suivi annuel</strong> : PhenoAge avec votre bilan habituel — coût marginal nul.',
+    'cmp.rec2': "<strong>Monitoring d'intervention</strong> (jeûne, rapamycine, exercice…) : DunedinPACE est plus sensible aux changements à court terme.",
+    'cmp.rec3': '<strong>Cas particulier</strong> (inflammation chronique, MICI, IRC) : PhenoAge peut surestimer l\'âge biologique — interpréter avec prudence.',
+    'lim.title': '⚠️ Limites cliniques à connaître',
+    'lim.1': "<strong>Outil populationnel, pas individuel</strong> — Validé sur cohortes ; l'incertitude individuelle est large (IC ± 5–10 ans). Un résultat ponctuel se compare à votre tendance personnelle, pas à un seuil universel.",
+    'lim.2': '<strong>Sensible aux fluctuations aiguës</strong> — Infection, sport intense récent, stress aigu, déshydratation : CRP, leucocytes, créatinine fluctuent. <strong>Effectuer le bilan à distance d\'événements aigus</strong> (3–4 semaines minimum).',
+    'lim.3': '<strong>Biaisé par certaines pathologies</strong> — Insuffisance rénale chronique (créatinine), MICI (CRP), insuffisance hépatique (albumine, PAL), tabagisme actif (leucocytes). Le score reflète la maladie autant que le vieillissement.',
+    'lim.4': "<strong>Pas validé chez les &lt; 18 ans</strong> — La cohorte de développement (NHANES III) inclut des adultes ; l'application pédiatrique n'est pas recommandée.",
+    'lim.5': '<strong>Variations inter-laboratoires</strong> — Particulièrement pour la CRP (hs-CRP vs CRP standard) et la PAL. Utilisez toujours le même laboratoire pour le suivi.',
+    'lim.6': '<strong>Ne mesure pas tout</strong> — Sarcopénie, fonction cognitive, cardio-respiratoire (VO₂max), épigénétique fine ne sont pas capturées. Compléter par d\'autres marqueurs (HOMA-IR, ApoB, VO₂max, force de préhension).',
+    'faq.title': '❓ Questions fréquentes',
+    'faq.q1': 'Quel bilan demander à mon médecin pour utiliser ce calculateur ?',
+    'faq.a1': "Un <strong>NFS complète</strong> (numération formule sanguine — couvre lymphocytes %, leucocytes, VGM, RDW), un <strong>bilan biochimique standard</strong> (albumine, créatinine, glucose à jeun, phosphatase alcaline), et une <strong>CRP</strong> (idéalement hs-CRP pour les valeurs basses &lt; 5 mg/L). La plupart sont remboursés en France lors d'un bilan annuel motivé. Coût en libéral non remboursé : ~30–50 €.",
+    'faq.q2': "Mon âge biologique est-il plus élevé que mon âge réel — c'est grave ?",
+    'faq.a2': "Pas immédiatement. Une accélération de +1 à +3 ans est dans la zone d'incertitude statistique. Au-delà de +5 ans, et si elle est confirmée sur plusieurs mois, cela mérite d'examiner avec votre médecin les biomarqueurs hors-cible (souvent CRP, glucose, RDW). Les interventions efficaces : sommeil régulier 7–8 h, activité aérobie zone 2 (≥ 150 min/semaine), alimentation méditerranéenne, abandon du tabac, gestion du poids.",
+    'faq.q3': 'À quelle fréquence refaire le calcul ?',
+    'faq.a3': "Idéalement <strong>1 fois par an</strong> à distance d'événement aigu. En cas d'intervention significative (perte de poids, début rapamycine, changement diététique majeur), 3–6 mois suffisent à voir un signal. Ne pas recalculer chaque mois — le bruit biologique dépasse le signal.",
+    'faq.q4': 'PhenoAge marche-t-il aussi bien pour les femmes que pour les hommes ?',
+    'faq.a4': "La formule originale de Levine n'est pas stratifiée par sexe — elle a été développée sur une cohorte mixte. Les performances sont comparables chez les deux sexes (Liu et al. 2018), mais la créatinine étant plus basse chez les femmes, l'interprétation absolue des valeurs requiert prudence — l'<strong>évolution dans le temps</strong> est plus informative que la valeur ponctuelle.",
+    'faq.q5': 'Mes données restent-elles confidentielles ?',
+    'faq.a5': "<strong>100 % oui.</strong> Tous les calculs sont exécutés localement dans votre navigateur (JavaScript côté client). Aucune donnée n'est envoyée à un serveur, aucun cookie de traçage, aucune analytique externe. Vous pouvez débrancher Internet après le chargement de la page : le calculateur fonctionne hors ligne.",
+    'faq.q6': 'Puis-je utiliser ce calculateur dans ma pratique clinique ?',
+    'faq.a6': "Le calculateur reprend la formule publiée Levine 2018 et la rend accessible. Il est destiné à l'éducation thérapeutique et la sensibilisation patient. Pour un usage clinique formel, référez-vous à la publication originale (Levine et al., <em>PLOS Medicine</em>, 2018) et à votre cadre réglementaire local (PhenoAge n'a pas de statut de dispositif médical).",
+    'ref.title': '📚 Références scientifiques',
+    'footer.tagline': 'Science, microbiote, longévité evidence-based',
+    'footer.author': 'Auteur :',
+    'footer.legal': 'Mentions légales',
+    'footer.lastmod': 'Mise à jour : 25 juin 2026'
+  },
+  en: {
+    'badge': 'Free clinical tool · Evidence-based',
+    'title': 'Biological Age Calculator (PhenoAge)',
+    'lead': 'Estimate your biological age from a standard blood panel. Validated scientific formula (Levine 2018, PLOS Medicine, NHANES) — free, no signup, no tracking.',
+    'byline': 'By Dr Jean-Etienne Podik · public health physician · NutricellScience.blog',
+    'calc.title': '🧮 Enter your biomarkers',
+    'calc.sub': '9 values from a standard blood panel (most are covered by basic insurance). SI units — adapt if needed.',
+    'f.age': 'Chronological age', 'u.years': 'years', 'h.age': '18–100 years',
+    'f.alb': 'Albumin', 'h.alb': 'Normal: 35–50 g/L',
+    'f.creat': 'Creatinine', 'h.creat': 'F: 45–90 · M: 60–110',
+    'f.gluc': 'Fasting glucose', 'h.gluc': 'Normal: 3.9–5.5 · diabetes ≥ 7.0',
+    'f.crp': 'CRP (C-Reactive Protein)', 'h.crp': 'Normal: < 3 (ideal hs-CRP < 1)',
+    'f.lymph': 'Lymphocytes', 'h.lymph': 'Normal: 20–40 %',
+    'f.mcv': 'MCV (mean corpuscular volume)', 'h.mcv': 'Normal: 80–100 fL',
+    'f.rdw': 'RDW-CV', 'h.rdw': 'Normal: 11.5–14.5 %',
+    'f.alp': 'Alkaline phosphatase (ALP)', 'h.alp': 'Adult normal: 40–130 U/L',
+    'f.wbc': 'White blood cells (WBC)', 'h.wbc': 'Normal: 4.0–10.0',
+    'btn.calc': 'Calculate my biological age',
+    'btn.example': 'Load example',
+    'btn.reset': 'Reset',
+    'result.title': '📊 Your PhenoAge result',
+    'result.chrono': 'Chronological age',
+    'result.pheno': 'Biological age (PhenoAge)',
+    'result.accel': 'Phenotypic acceleration',
+    'result.accel.sub': 'years (positive = accelerated ageing)',
+    'result.mortality': '10-year mortality score',
+    'result.mortality.sub': '% (reference cohort)',
+    'disclaimer.title': '⚠️ Important:',
+    'disclaimer.text': " PhenoAge is an epidemiological research tool. It does not provide individual diagnosis. A result never replaces medical advice. If a biomarker is abnormal, consult your physician.",
+    'm.title': '🔬 The PhenoAge method in detail',
+    'm.intro': "PhenoAge was developed by <strong>Morgan Levine et al. (2018)</strong> and published in <em>PLOS Medicine</em>. The formula combines 9 routine blood biomarkers with chronological age to estimate 10-year mortality risk, then maps that risk to an age equivalent via a Gompertz model.",
+    'm.steps': 'The computation steps',
+    'm.step1': '<strong>Linear combination</strong> of the 9 biomarkers + age → linear score (xb)',
+    'm.step2': '<strong>Conversion to 10-year mortality risk</strong> via the Gompertz function',
+    'm.step3': "<strong>Mapping to age equivalent</strong>: at what age does mean mortality in the reference cohort match my risk?",
+    'm.formula': "Levine's formula",
+    'm.valid': 'Scientific validation',
+    'm.valid1': 'Developed on <strong>NHANES III</strong> (n = 9,926, 20-year follow-up).',
+    'm.valid2': '<strong>Hazard ratio</strong> per SD of phenotypic acceleration: 1.14 [95% CI 1.10–1.18] for all-cause mortality.',
+    'm.valid3': 'Validated on independent cohorts (UK Biobank n &gt; 400,000, Framingham, Rotterdam Study).',
+    'm.valid4': 'Moderate correlation with DNAm PhenoAge (methylation, r ≈ 0.5).',
+    'cmp.title': '💰 PhenoAge vs epigenetic tests: which to choose?',
+    'cmp.intro': 'Commercial epigenetic tests (TruDiagnostic, Elysium Index, MyDNAge…) typically cost £200–£450 / $300–$500. PhenoAge offers an excellent value-for-information trade-off for most users.',
+    'cmp.col.crit': 'Criterion',
+    'cmp.row1': 'Cost', 'cmp.row1.a': 'Free (with routine blood panel)', 'cmp.row1.b': '$300–$500, sometimes $800',
+    'cmp.row2': 'Biomarker type', 'cmp.row2.a': '9 common blood analyses', 'cmp.row2.b': 'DNA methylation (Illumina EPIC chip)',
+    'cmp.row3': 'Mortality prediction', 'cmp.row3.a': 'HR 1.14 / SD', 'cmp.row3.b': 'HR 1.7–2.0 / SD (GrimAge)',
+    'cmp.row4': 'Availability in Europe', 'cmp.row4.a': 'Immediate (standard panel)', 'cmp.row4.b': 'Saliva shipping to US/UK labs',
+    'cmp.row5': 'Sensitivity to interventions', 'cmp.row5.a': 'Moderate (weeks–months)', 'cmp.row5.b': 'High (DunedinPACE repeated)',
+    'cmp.row6': 'Independent validation', 'cmp.row6.a': 'Very strong (50+ studies)', 'cmp.row6.b': 'Strong (GrimAge), emerging (DunedinPACE)',
+    'cmp.rec': 'Practical recommendation',
+    'cmp.rec1': '<strong>Annual monitoring</strong>: PhenoAge with your routine panel — zero marginal cost.',
+    'cmp.rec2': '<strong>Intervention monitoring</strong> (fasting, rapamycin, exercise…): DunedinPACE is more sensitive to short-term change.',
+    'cmp.rec3': '<strong>Edge cases</strong> (chronic inflammation, IBD, CKD): PhenoAge may overestimate biological age — interpret cautiously.',
+    'lim.title': '⚠️ Clinical limitations to be aware of',
+    'lim.1': '<strong>Population tool, not individual</strong> — Validated on cohorts; individual uncertainty is wide (CI ± 5–10 years). A single result should be compared to your personal trend, not a universal threshold.',
+    'lim.2': '<strong>Sensitive to acute fluctuations</strong> — Infection, recent intense exercise, acute stress, dehydration: CRP, WBC, creatinine all fluctuate. <strong>Take the blood panel away from acute events</strong> (3–4 weeks minimum).',
+    'lim.3': '<strong>Biased by certain conditions</strong> — Chronic kidney disease (creatinine), IBD (CRP), liver dysfunction (albumin, ALP), active smoking (WBC). The score reflects illness as much as ageing.',
+    'lim.4': '<strong>Not validated under 18</strong> — The development cohort (NHANES III) includes adults; paediatric application is not recommended.',
+    'lim.5': '<strong>Inter-laboratory variation</strong> — Particularly for CRP (hs-CRP vs standard CRP) and ALP. Always use the same lab for tracking.',
+    'lim.6': '<strong>Does not measure everything</strong> — Sarcopenia, cognitive function, cardiorespiratory (VO₂max), fine epigenetics are not captured. Complement with other markers (HOMA-IR, ApoB, VO₂max, grip strength).',
+    'faq.title': '❓ Frequently asked questions',
+    'faq.q1': 'What blood panel should I ask my physician for?',
+    'faq.a1': 'A <strong>complete blood count (CBC)</strong> (covers lymphocytes %, WBC, MCV, RDW), a <strong>standard biochemistry panel</strong> (albumin, creatinine, fasting glucose, alkaline phosphatase), and a <strong>CRP</strong> (ideally hs-CRP for low values &lt; 5 mg/L). Most are covered under routine annual check-ups. Out-of-pocket: ~$30–60.',
+    'faq.q2': "Is it bad if my biological age is higher than my real age?",
+    'faq.a2': 'Not immediately. An acceleration of +1 to +3 years is within statistical uncertainty. Beyond +5 years, and if confirmed over several months, it warrants reviewing out-of-range biomarkers with your physician (often CRP, glucose, RDW). Effective interventions: regular 7–8h sleep, zone 2 aerobic activity (≥ 150 min/week), Mediterranean diet, smoking cessation, weight management.',
+    'faq.q3': 'How often should I re-test?',
+    'faq.a3': 'Ideally <strong>once a year</strong> away from acute events. After a significant intervention (weight loss, starting rapamycin, major dietary change), 3–6 months are enough to see a signal. Do not recompute every month — biological noise exceeds the signal.',
+    'faq.q4': 'Does PhenoAge work equally well in women and men?',
+    'faq.a4': "Levine's original formula is not sex-stratified — it was developed on a mixed cohort. Performance is comparable in both sexes (Liu et al. 2018), but since creatinine is lower in women, absolute interpretation requires caution — <strong>change over time</strong> is more informative than a single value.",
+    'faq.q5': 'Is my data confidential?',
+    'faq.a5': '<strong>100% yes.</strong> All calculations run locally in your browser (client-side JavaScript). No data is sent to any server, no tracking cookies, no external analytics. You can disconnect from the Internet after the page loads: the calculator works offline.',
+    'faq.q6': 'Can I use this calculator in my clinical practice?',
+    'faq.a6': "The calculator implements the published Levine 2018 formula and makes it accessible. It is intended for therapeutic education and patient awareness. For formal clinical use, refer to the original publication (Levine et al., <em>PLOS Medicine</em>, 2018) and your local regulatory framework (PhenoAge has no medical-device status).",
+    'ref.title': '📚 Scientific references',
+    'footer.tagline': 'Evidence-based science, microbiome, longevity',
+    'footer.author': 'Author:',
+    'footer.legal': 'Legal notice',
+    'footer.lastmod': 'Updated: 25 June 2026'
+  }
+};
+
+let currentLang = 'fr';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang === 'en' ? 'en-GB' : 'fr-FR';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[lang][key]) {
+      el.innerHTML = translations[lang][key];
+    }
+  });
+  document.getElementById('lang-fr').classList.toggle('active', lang === 'fr');
+  document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+  // Update title + meta
+  if (lang === 'en') {
+    document.title = "Biological Age Calculator (PhenoAge) — Levine 2018 | NutricellScience";
+  } else {
+    document.title = "Calculateur d'Âge Biologique PhenoAge — Levine 2018 | NutricellScience";
+  }
+}
+
+// Auto-detect browser language on first load
+(function() {
+  const browserLang = (navigator.language || 'fr').slice(0, 2);
+  if (browserLang === 'en') setLang('en');
+})();
+</script>
+
+</body>
+</html>
